@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmología de Abhinavagupta — Mapa de términos</title>
+<style>
+  :root{
+    --bg:#efe5d0; --bg2:#e8dcc2; --panel:#f7f0e0; --panel2:#efe3c9;
+    --ink:#372b1d; --ink2:#6b5942; --ink3:#95805f; --line:#d5c4a2;
+    --gold:#a4562b; --gold2:#8a4420;
+    --c-marco:#b0632f; --c-tattva:#8c5a3a; --c-suddha:#b3822a; --c-maya:#6e4a2f;
+    --c-jiva:#5f7a52; --c-mente:#4e7069; --c-materia:#9a4a30;
+    --c-adhvan:#75702f; --c-anda:#a8703a; --c-kala:#96574a; --c-mala:#847a67;
+    --c-pramatr:#5c6e58; --c-vac:#8a7430;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Gill Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+    font-size:15px; line-height:1.5;
+    display:flex; flex-direction:column; height:100vh; overflow:hidden;
+  }
+  .serif{font-family:Georgia,"Palatino Linotype","Book Antiqua",serif;}
+  header{
+    padding:14px 22px 10px; border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#ece0c6 0%,var(--bg) 100%);
+    flex:0 0 auto;
+  }
+  header h1{
+    font-family:Georgia,serif; font-weight:normal; font-size:21px; color:var(--gold2);
+    letter-spacing:.3px;
+  }
+  header .sub{color:var(--ink2); font-size:12.5px; margin-top:2px;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+  .chip{
+    font-size:11.5px; color:var(--ink2); background:var(--panel);
+    border:1px solid var(--line); border-radius:20px; padding:2px 10px;
+  }
+  .chip b{color:var(--gold2); font-weight:600;}
+  .toolbar{display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap;}
+  .toolbar input{
+    background:var(--panel); border:1px solid var(--line); color:var(--ink);
+    border-radius:8px; padding:6px 12px; font-size:13.5px; width:290px; outline:none;
+  }
+  .toolbar input:focus{border-color:var(--gold);}
+  .toolbar button{
+    background:var(--panel); border:1px solid var(--line); color:var(--ink2);
+    border-radius:8px; padding:6px 12px; font-size:12.5px; cursor:pointer;
+  }
+  .toolbar button:hover{color:var(--ink); border-color:var(--gold);}
+  main{flex:1 1 auto; display:flex; min-height:0;}
+  #tree{
+    flex:1 1 55%; overflow:auto; padding:18px 10px 60px 18px;
+    border-right:1px solid var(--line);
+  }
+  #detail{
+    flex:1 1 45%; overflow:auto; padding:26px 30px 60px; background:var(--bg2);
+    max-width:560px;
+  }
+  /* ---- árbol ---- */
+  ul.branch{list-style:none; padding-left:22px; border-left:1px dotted var(--line); margin-left:9px;}
+  #tree > ul.branch{border-left:none; padding-left:0; margin-left:0;}
+  li.node{margin:3px 0; position:relative;}
+  .row{display:flex; align-items:center; gap:4px;}
+  .tog{
+    flex:0 0 18px; height:18px; line-height:16px; text-align:center;
+    color:var(--ink3); cursor:pointer; font-size:11px; user-select:none;
+    border:1px solid transparent; border-radius:4px;
+  }
+  .tog:hover{color:var(--gold2);}
+  .tog.leaf{visibility:hidden;}
+  .pill{
+    display:inline-flex; align-items:baseline; gap:7px; cursor:pointer;
+    padding:3px 12px 4px; border-radius:16px; border:1px solid var(--line);
+    background:var(--panel); border-left:3px solid var(--accent,var(--gold));
+    transition:background .12s,border-color .12s; max-width:100%;
+  }
+  .pill:hover{background:var(--panel2);}
+  .pill.sel{background:var(--panel2); border-color:var(--accent,var(--gold));}
+  .pill .t{font-family:Georgia,serif; font-size:14.5px; color:var(--ink); white-space:nowrap;}
+  .pill .g{font-size:11px; color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .pill.lvl0 .t{font-size:16.5px; color:var(--gold2);}
+  .pill.lvl1 .t{font-size:15px;}
+  li.hidden{display:none;}
+  mark{background:#e8d3a0; color:var(--ink); border-radius:3px; padding:0 1px;}
+  /* ---- panel de detalle ---- */
+  #detail .crumb{font-size:11.5px; color:var(--ink3); letter-spacing:.4px; text-transform:uppercase;}
+  #detail h2{
+    font-family:Georgia,serif; font-weight:normal; font-size:30px; margin-top:6px;
+    color:var(--accent,var(--gold2));
+  }
+  #detail .dev{font-size:21px; color:var(--ink2); margin-top:2px; font-family:serif;}
+  #detail .gloss{
+    font-family:Georgia,serif; font-style:italic; font-size:15.5px; color:var(--ink2);
+    margin-top:8px;
+  }
+  .block{margin-top:18px;}
+  .block h3{
+    font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color:var(--ink3);
+    border-bottom:1px solid var(--line); padding-bottom:4px; margin-bottom:8px; font-weight:600;
+  }
+  .block p{color:var(--ink); font-size:14.5px; margin-bottom:8px;}
+  .block p:last-child{margin-bottom:0;}
+  .etim{
+    background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent,var(--gold));
+    border-radius:8px; padding:12px 14px; font-size:14.5px;
+  }
+  .etim .root{color:var(--gold2); font-family:Georgia,serif;}
+  .src{font-size:12.5px; color:var(--ink3); margin-top:16px; border-top:1px dotted var(--line); padding-top:9px;}
+  .kids{margin-top:14px; display:flex; flex-wrap:wrap; gap:6px;}
+  .kids a{
+    font-size:12.5px; color:var(--ink2); background:var(--panel); border:1px solid var(--line);
+    padding:2px 10px; border-radius:14px; cursor:pointer; text-decoration:none;
+    font-family:Georgia,serif;
+  }
+  .kids a:hover{color:var(--ink); border-color:var(--accent,var(--gold));}
+  footer{
+    flex:0 0 auto; padding:8px 22px; border-top:1px solid var(--line);
+    font-size:11px; color:var(--ink3); background:var(--bg);
+  }
+  @media (max-width:860px){
+    main{flex-direction:column; overflow:auto;}
+    #tree{flex:none; max-height:52vh; border-right:none; border-bottom:1px solid var(--line);}
+    #detail{flex:none; max-width:none;}
+    body{overflow:auto; height:auto;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cosmología de Abhinavagupta</h1>
+  <div class="sub">Mapa de términos y etimologías · Trika–Kaula · <span class="serif">Tantrāloka</span> y <span class="serif">Tantrasāra</span></div>
+  <div class="chips">
+    <span class="chip"><b>36</b> tattvas</span>
+    <span class="chip"><b>6</b> adhvans</span>
+    <span class="chip"><b>4</b> aṇḍas</span>
+    <span class="chip"><b>5</b> kalās</span>
+    <span class="chip"><b>118</b> bhuvanas</span>
+    <span class="chip"><b>7</b> pramātṛs</span>
+    <span class="chip"><b>4</b> niveles de vāc</span>
+  </div>
+  <div class="toolbar">
+    <input id="q" type="text" placeholder="Buscar término… (funciona sin diacríticos: p. ej. «sakti»)">
+    <button id="exp">Expandir todo</button>
+    <button id="col">Colapsar todo</button>
+  </div>
+</header>
+<main>
+  <nav id="tree" aria-label="Mapa de conceptos"></nav>
+  <section id="detail"></section>
+</main>
+<footer>
+  Fuentes: Tantrāloka 6–11 · Tantrasāra 6–8 (ed. Chakravarty, trad. Marjanovic) · Mālinīvijayottara · ĪPK · PTV. Etimologías filológicas (MW/EWA) distinguidas del nirukta esotérico. Contexto académico: Sanderson, Padoux, Dyczkowski, Wallis.
+</footer>
+<script>
+const R = (s)=>s.replace(/√(\S+)/g,"<span class='root'>√$1</span>");
+const DATA = {
+id:"paramasiva", t:"Paramaśiva", d:"परमशिव", col:"--c-marco",
+g:"la realidad última, luz consciente absoluta",
+e:"parama, superlativo de para «más allá» (cf. √pṛ/pṝ «cruzar, sobrepasar») + śiva, adjetivo védico «propicio, benigno» (ya en el Ṛgveda). El nirukta śaiva tradicional lo glosa desde √śī «yacer, reposar»: «aquel en quien todo reposa». La etimología filológica de śiva sigue discutida.",
+x:"No es el primer tattva sino lo que trasciende e incluye la serie entera de los 36: viśvottīrṇa (trascendente al universo) y a la vez viśvamaya (hecho de universo). En el Tantrasāra Abhinavagupta admite hablar de un «trigésimo séptimo» e incluso «trigésimo octavo» principio solo como recurso pedagógico: la trascendencia no puede ser objeto de meditación.",
+s:"Tantrasāra caps. 7–8; Tantrāloka 11; PTV.",
+c:[
+{id:"marco", t:"Marco metafísico", d:"", g:"los poderes y nociones que sostienen el mapa", col:"--c-marco",
+e:"No es un término sánscrito sino la rúbrica de esta rama: el vocabulario de la Pratyabhijñā y el Spanda con el que Abhinavagupta lee la cosmología heredada de los tantras.",
+x:"La emanación de los tattvas no es para Abhinavagupta una cosmogonía externa sino el autodespliegue de la conciencia (saṃvid). Estos términos describen ese despliegue desde dentro.",
+s:"ĪPK de Utpaladeva; Tantrāloka 1–3.",
+c:[
+ {id:"anuttara", t:"anuttara", d:"अनुत्तर", g:"lo insuperable; lo absoluto; la vocal «a»",
+ e:"an- privativo + uttara «superior» (comparativo de ud «arriba»): «aquello por encima de lo cual no hay nada». En el Parātrīśikāvivaraṇa Abhinavagupta despliega dieciséis lecturas del término, juego exegético deliberado.",
+ x:"Nombre del absoluto en el Trika y, en el plano fonemático, la vocal a, primera de la mātṛkā, de la que emana todo el alfabeto-cosmos. Anuttara designa el nivel en que ni siquiera cabe la pregunta por algo superior.",
+ s:"PTV ad 1; Padoux, Vāc, cap. 5."},
+ {id:"prakasa", t:"prakāśa", d:"प्रकाश", g:"luz manifestadora",
+ e:"pra- «hacia adelante» + √kāś «brillar, aparecer»: «resplandor que pro-yecta», luz que hace aparecer.",
+ x:"El polo «Śiva» de la realidad: la luminosidad por la que todo fenómeno es. Nada existe fuera de la luz de la conciencia; un objeto no iluminado por ella sería, para la Pratyabhijñā, sencillamente inexistente.",
+ s:"ĪPK 1.5.3; Tantrāloka 2."},
+ {id:"vimarsa", t:"vimarśa", d:"विमर्श", g:"autoconciencia reflexiva",
+ e:"vi- intensivo + √mṛś «tocar, palpar; considerar»: el «tocarse» de la luz, su volverse sobre sí. Traducciones usuales: reflective awareness (Lawrence), prise de conscience (Padoux).",
+ x:"El polo «Śakti»: la luz no es inerte como un cristal, se sabe a sí misma. Este autocontacto es lo que distingue la conciencia del Trika del brahman estático del Vedānta y funda la libertad (svātantrya). Término técnico central de Utpaladeva.",
+ s:"ĪPK 1.5.11–15; Lawrence, Rediscovering God…"},
+ {id:"spanda", t:"spanda", d:"स्पन्द", g:"vibración primordial",
+ e:"√spand «palpitar, latir, vibrar» + -a: «pulsación». Kṣemarāja lo glosa como kiṃcic-calana, «un moverse que casi no es movimiento».",
+ x:"La dinamicidad intrínseca de la conciencia: contracción y expansión (saṅkoca–vikāsa) sin desplazamiento real. Eje de la Spandakārikā (Vasugupta/Kallaṭa) y de toda la escuela Spanda, que Abhinavagupta integra en su síntesis.",
+ s:"Spandakārikā 1.1; Dyczkowski, The Doctrine of Vibration."},
+ {id:"svatantrya", t:"svātantrya", d:"स्वातन्त्र्य", g:"libertad absoluta, autonomía",
+ e:"sva «propio» + tantra «urdimbre, trama; gobierno» (√tan «extender, tejer») + -ya abstracto: «el estar bajo la propia urdimbre», no depender de otro (ananyāpekṣitva).",
+ x:"La definición misma de la divinidad en este sistema: la conciencia es libre de aparecer como lo que no es ella sin dejar de serlo. La creación entera, incluida la limitación (māyā), es ejercicio de esta libertad, no accidente ni error.",
+ s:"ĪPK 1.5.13; Tantrāloka 1."},
+ {id:"samvit", t:"saṃvit", d:"संवित्", g:"conciencia una",
+ e:"sam- «junto, íntegramente» + √vid «conocer»: «conocimiento integral», conciencia.",
+ x:"El término que Abhinavagupta prefiere para la realidad única: todos los caminos (adhvans), mundos y sujetos «reposan» (viśrānti) en saṃvid. El Tantrasāra abre y cierra su cosmología con esta tesis.",
+ s:"Tantrasāra cap. 7 (apertura del deśādhvan)."},
+ {id:"abhasa", t:"ābhāsa", d:"आभास", g:"aparición luminosa, manifestación",
+ e:"ā- «hacia» + √bhās «brillar»: «brillar-hacia», aparición. De ahí ābhāsavāda, la doctrina de las manifestaciones.",
+ x:"Cada cosa es un «destello» de la conciencia, real en cuanto luz, limitado en cuanto recorte. Frente al Advaita, el ābhāsa no es ilusión: es la conciencia misma apareciendo con un contenido particular.",
+ s:"ĪPK 2.3; Tantrāloka 3."},
+ {id:"camatkara", t:"camatkāra", d:"चमत्कार", g:"asombro fruitivo",
+ e:"camat, interjección de asombro + kāra (√kṛ «hacer»): «hacer ¡camat!», el acto de maravillarse. Del léxico de la estética (rasa) que Abhinavagupta trasvasa a la metafísica.",
+ x:"El saborearse de la conciencia en cada acto de conocer; en el reconocimiento (pratyabhijñā) ese asombro se vuelve pleno. Puente entre la teoría estética de Abhinavagupta (Abhinavabhāratī) y su misticismo.",
+ s:"PTV; Gnoli, The Aesthetic Experience…"},
+ {id:"aham", t:"ahaṃ", d:"अहम्", g:"el Yo absoluto",
+ e:"Pronombre «yo». Nirukta tántrico: a (primera vocal, anuttara/Śiva) + ha (última consonante, śakti) + ṃ (bindu que los une): el Yo abarca el alfabeto entero, y con él, el cosmos entero (mātṛkā).",
+ x:"La plenitud del yo (pūrṇāhantā) no es el ego psicológico (ahaṃkāra, tattva 15) sino la autorreferencia infinita de la luz. Kṣemarāja: todo enunciado del universo está contenido entre la a y la ha.",
+ s:"PTV; Kṣemarāja, Pratyabhijñāhṛdaya 4 (comm.)."},
+ {id:"bhairava", t:"Bhairava", d:"भैरव", g:"el absoluto como terrible plenitud",
+ e:"Filológicamente, derivado vṛddhi de bhīru «temeroso» (√bhī «temer»): «el terrible». Nirukta del Trika: bha (bharaṇa, «sostener») + ra (ravaṇa, «rugir, reabsorber») + va (vamana, «vomitar, emitir»): el que sostiene, disuelve y emite el universo.",
+ x:"Nombre del absoluto en los Bhairavatantras (corriente dakṣiṇa) que el Trika hereda: el Vijñānabhairava lo identifica sin más con la conciencia plena. La etimología esotérica es un ejercicio clásico de resemantización tántrica.",
+ s:"VBT 130; Tantrāloka 1.95–100."},
+ {id:"pancasakti", t:"pañcaśakti", d:"पञ्चशक्ति", g:"los cinco poderes de la conciencia",
+ e:"pañca «cinco» + śakti «poder» (√śak «ser capaz»).",
+ x:"Cinco aspectos de la única śakti, que dominan sucesivamente los cinco tattvas puros: conciencia, beatitud, voluntad, conocimiento y acción.",
+ s:"Tantrāloka 1; Tantrasāra cap. 1.",
+ c:[
+  {id:"cit", t:"cit", d:"चित्", g:"poder de conciencia", e:"√cit «percibir, aparecer, iluminar»: conciencia pura como acto.", x:"Predomina en el śiva-tattva: pura luminosidad sin objeto.", s:"Tantrasāra cap. 1."},
+  {id:"ananda", t:"ānanda", d:"आनन्द", g:"poder de beatitud", e:"ā- + √nand «gozar, regocijarse»: «gozo pleno».", x:"Predomina en el śakti-tattva: el reposo de la luz en sí misma (viśrānti) saboreado como plenitud.", s:"Tantrasāra cap. 1."},
+  {id:"iccha", t:"icchā", d:"इच्छा", g:"poder de voluntad", e:"√iṣ «desear, impulsarse hacia» + -chā: «querer».", x:"Predomina en sadāśiva: el primer «que sea» anterior a todo contenido definido.", s:"Tantrasāra cap. 1."},
+  {id:"jnana", t:"jñāna", d:"ज्ञान", g:"poder de conocimiento", e:"√jñā «conocer» + -ana: «acto de conocer».", x:"Predomina en īśvara: el universo nítidamente presente ante el Yo.", s:"Tantrasāra cap. 1."},
+  {id:"kriya", t:"kriyā", d:"क्रिया", g:"poder de acción", e:"√kṛ «hacer» + -yā: «acción».", x:"Predomina en sadvidyā: la capacidad de desplegar realmente la diferencia. Para Utpaladeva, kriyā no contradice la unidad: es la unidad moviéndose.", s:"ĪPK 2.1."}
+ ]},
+ {id:"anasrita", t:"anāśritaśiva", d:"अनाश्रितशिव", g:"el «tattva 37», Śiva sin apoyo",
+ e:"an- privativo + āśrita, participio de ā-√śri «apoyarse en»: «no apoyado (en nada)», más śiva.",
+ x:"Nivel-límite entre la plenitud absoluta y el primer tattva: Śiva concebido como vacío de universo. El Tantrasāra aclara que la kalā śāntātītā y este nivel «existen solo para la enseñanza, la meditación y el culto»: son andamiaje pedagógico, no un piso ontológico real.",
+ s:"Tantrasāra cap. 7 (nn. 169–171); Tantrāloka 6."}
+]},
+{id:"tattvas", t:"Los 36 tattvas", d:"तत्त्व", g:"la escala completa de la manifestación", col:"--c-tattva",
+e:"tattva: tat «eso» + -tva, sufijo abstracto: «eseidad», el ser-eso de algo; principio o nivel de realidad.",
+x:"El Trika toma los 25 tattvas del Sāṃkhya y los reencuadra añadiendo 11 niveles por encima de puruṣa: los cinco kañcukas más māyā y los cinco tattvas puros. La serie no es una escalera espacial sino grados de autocontracción de la conciencia; cada tattva inferior está contenido en el superior. Agrupados en nueve, dan la navatattva; reducidos, los tres de la trika: Śiva, Śakti, nara.",
+s:"Tantrāloka 9–10; Tantrasāra cap. 8.",
+c:[
+{id:"suddhadhvan", t:"śuddhādhvan — los 5 tattvas puros", d:"शुद्धाध्वन्", g:"el curso puro: la diferencia no vela la unidad", col:"--c-suddha",
+e:"√śudh «purificar» + adhvan «camino, recorrido»: «vía pura».",
+x:"Del tattva 1 al 5 la experiencia es «yo soy esto»: el universo aparece, pero como cuerpo del Yo, sin escisión. La creación aquí es obra directa de Śiva (śuddhādhvan); de māyā hacia abajo, obra de Aghora/Anantanātha según la prakriyā heredada.",
+s:"Tantrasāra cap. 8; Tantrāloka 9.",
+c:[
+ {id:"sivatattva", t:"1 · śiva-tattva", d:"शिवतत्त्व", g:"la pura luz como primer «principio»",
+ e:"Ver Paramaśiva para śiva; aquí como primer tattva de la serie.",
+ x:"No confundir con Paramaśiva: es la primera «posición» de la conciencia como puro Yo (ahaṃ) sin mundo, cit predominante. Fuera de los cuatro aṇḍas; sin bhuvanas.",
+ s:"Tantrasāra caps. 7–8."},
+ {id:"saktitattva", t:"2 · śakti-tattva", d:"शक्तितत्त्व", g:"la potencia; beatitud pura",
+ e:"√śak «poder, ser capaz» + -ti: «potencia, capacidad».",
+ x:"El reposo gozoso (ānanda) de la luz en sí misma; germen de toda polaridad. Con śiva-tattva forma en rigor una sola realidad bifronte: los textos los tratan como pareja inseparable.",
+ s:"Tantrasāra cap. 8."},
+ {id:"sadasiva", t:"3 · sadāśiva-tattva", d:"सदाशिव", g:"«yo soy esto» — predominio del Yo",
+ e:"sadā «siempre» + śiva. Nombre alterno: sādākhya, de sat «ser» + ākhyā «denominación»: «el nivel donde por primera vez se dice ‘es’».",
+ x:"Primera cristalización de un «esto» (idam) dentro del Yo, aún brumoso, dominado por icchā. Aquí residen los pramātṛs llamados mantramaheśvaras. Cinco bhuvanas.",
+ s:"Tantrasāra caps. 7–8; Tantrāloka 9."},
+ {id:"isvara", t:"4 · īśvara-tattva", d:"ईश्वर", g:"«esto soy yo» — el universo nítido",
+ e:"√īś «regir, ser señor» + -vara: «señor, soberano».",
+ x:"El «esto» alcanza plena nitidez ante el Yo (jñāna predominante): experiencia «idam ahaṃ». Moran aquí los mantreśvaras; ocho bhuvanas de los vidyeśvaras.",
+ s:"Tantrasāra caps. 7–8."},
+ {id:"sadvidya", t:"5 · sadvidyā / śuddhavidyā", d:"सद्विद्या", g:"conocimiento puro: yo y esto en equilibrio",
+ e:"sat «ser, real» (participio de √as «ser») + vidyā «conocimiento» (√vid); śuddha «puro» (√śudh).",
+ x:"Equilibrio perfecto ahaṃ–idam (kriyā predominante): la diferencia plenamente desplegada pero todavía transparente a la unidad. Nivel de los pramātṛs llamados mantras; cinco bhuvanas.",
+ s:"Tantrasāra caps. 7–8."}
+]},
+{id:"mayakancuka", t:"māyā y los 5 kañcukas", d:"माया", g:"el mecanismo de la limitación", col:"--c-maya",
+e:"māyā: √mā «medir, delimitar»: «la que mide», la potencia que vuelve finito lo inconmensurable. kañcuka: «coraza, cota de malla, envoltura» (cf. kañc «atar, ceñir»).",
+x:"A diferencia del Vedānta, māyā no es ilusión ni principio de error: es una śakti real de Śiva, su libertad de autolimitarse. De ella brotan cinco «corazas» que contraen cada poder infinito en una versión finita. Con māyā son a veces contados «seis kañcukas».",
+s:"Tantrāloka 9; Tantrasāra cap. 8.",
+c:[
+ {id:"maya", t:"6 · māyā-tattva", d:"माया", g:"la gran partición",
+ e:"√mā «medir» + -yā. En el Ṛgveda māyā es aún «poder prodigioso» de los dioses; la acepción «engaño» es posterior. El Trika recupera deliberadamente el sentido de potencia.",
+ x:"El velo que escinde el «yo» del «esto»: a partir de aquí lo conocido aparece como exterior al conocedor (bhinnavedyaprathā). Techo del universo impuro y envoltura externa del māyīyāṇḍa. Ocho bhuvanas.",
+ s:"Tantrasāra caps. 7–8."},
+ {id:"kalakancuka", t:"7 · kalā (kañcuka)", d:"कला", g:"autoría limitada",
+ e:"√kal «impulsar; contar, fragmentar» + -ā: «porción, fragmento, arte». ¡Homónimo de la kalā cósmica (división del adhvan) y de la kalā fonemática! El contexto decide.",
+ x:"Contrae la omnipotencia (sarvakartṛtva) en «puedo hacer algo»: agencia recortada. Es el primer envoltorio que «pega» la conciencia al sujeto limitado; por eso el pramātṛ ordinario se llama sakala, «provisto de kalā». Tres bhuvanas.",
+ s:"Tantrāloka 9; Tantrasāra caps. 7–8."},
+ {id:"vidyakancuka", t:"8 · vidyā (kañcuka)", d:"विद्या", g:"conocimiento limitado",
+ e:"√vid «conocer» + -yā. Distinguir de sadvidyā (tattva 5) y de la vidyā «impura» aquí nombrada.",
+ x:"Contrae la omnisciencia (sarvajñatva) en «conozco algo»: el saber parcial, discursivo. Dos bhuvanas.",
+ s:"Tantrasāra caps. 7–8."},
+ {id:"raga", t:"9 · rāga", d:"राग", g:"apego, coloración del deseo",
+ e:"√rañj «teñirse, colorearse, enrojecer» + -a: «tintura, pasión» — la misma raíz del rāga musical y de rajas.",
+ x:"Contrae la plenitud (pūrṇatva) en «me falta algo»: inclinación hacia objetos particulares, previa a todo objeto concreto.",
+ s:"Tantrāloka 9."},
+ {id:"kala-time", t:"10 · kāla", d:"काल", g:"tiempo, secuencia",
+ e:"√kal «impulsar, contar»: «lo que impulsa el cambio» (así lo deriva el propio Tantrāloka 6: kalanā, «mutación»). Vocal larga: kāla ≠ kalā.",
+ x:"Contrae la eternidad (nityatva) en «ahora, antes, después»: la secuencialidad. Sobre el kālādhvan (vía del tiempo) se despliegan varṇa, mantra y pada. Dos bhuvanas.",
+ s:"Tantrāloka 6 (kālādhvan); Tantrasāra cap. 6."},
+ {id:"niyati", t:"11 · niyati", d:"नियति", g:"necesidad, causalidad",
+ e:"ni- «abajo, dentro» + √yam «refrenar, contener» + -ti: «restricción, ordenamiento fijo».",
+ x:"Contrae la omnipresencia y libertad (vyāpakatva, svātantrya) en «solo aquí, solo así»: ley causal, lugar, destino. Dos bhuvanas.",
+ s:"Tantrāloka 9; Tantrasāra cap. 7."}
+]},
+{id:"jivaprakrti", t:"puruṣa y prakṛti", d:"पुरुष–प्रकृति", g:"el sujeto limitado y su naturaleza", col:"--c-jiva",
+e:"La pareja heredada del Sāṃkhya, aquí degradada a tattvas 12–13: no son lo último sino un producto tardío de la contracción.",
+x:"Todo lo que el Sāṃkhya consideraba el par supremo (conciencia-testigo y materia primordial) es para el Trika conciencia ya cinco veces acorazada frente a su propia naturaleza.",
+s:"Tantrāloka 9; comparar Sāṃkhyakārikā.",
+c:[
+ {id:"purusa", t:"12 · puruṣa", d:"पुरुष", g:"el sujeto limitado, la mónada",
+ e:"Nirukta clásico (ya upaniṣádico): puri-śaya, «el que yace en la ciudadela» del cuerpo. Filológicamente la derivación es incierta (¿cf. √pṝ «llenar»?). En el Trika equivale a aṇu «átomo» (aṇu: «fino, minúsculo») y a paśu «res, animal de sacrificio» (√paś ¿«atar»?): el atado.",
+ x:"La conciencia infinita autocontraída en un punto: cada sujeto encarnado. Con los cinco kañcukas + māyā constituye el «hombre» (nara) del esquema trika Śiva–Śakti–nara.",
+ s:"Tantrāloka 9; Tantrasāra cap. 8."},
+ {id:"prakrti", t:"13 · prakṛti", d:"प्रकृति", g:"la naturaleza primordial",
+ e:"pra- «pro-» + √kṛ «hacer» + -ti: «pro-ducción originaria», matriz. Sinónimo: pradhāna, «lo principal».",
+ x:"El equilibrio indiferenciado de los tres guṇas («hebras»): sattva (sat + -tva: luminosidad), rajas (√rañj: dinamismo, pasión) y tamas (√tam «sofocarse»: opacidad, inercia). Objeto genérico del puruṣa. De aquí hacia abajo rige el prākṛtāṇḍa.",
+ s:"Tantrāloka 9; Sāṃkhyakārikā 3."}
+]},
+{id:"antahkarana", t:"antaḥkaraṇa — el instrumento interno", d:"अन्तःकरण", g:"buddhi, ahaṃkāra, manas", col:"--c-mente",
+e:"antar «interior» + karaṇa «instrumento» (√kṛ «hacer»): «el instrumento interno», la mente en sus tres funciones.",
+x:"Tattvas 14–16: el aparato psíquico con que el puruṣa conoce. En el buddhi-tattva se alojan ocho bhuvanas (de piśācas a Brahmā, según Tantrasāra).",
+s:"Tantrasāra caps. 7–8.",
+c:[
+ {id:"buddhi", t:"14 · buddhi", d:"बुद्धि", g:"intelecto determinante",
+ e:"√budh «despertar, darse cuenta» + -ti: «el despertar», facultad de determinación (adhyavasāya).",
+ x:"Espejo donde se decide «esto es tal cosa»; sede de las ocho bhuvanas del yonyaṣṭaka según la prakriyā.",
+ s:"Tantrasāra cap. 7."},
+ {id:"ahamkara", t:"15 · ahaṃkāra", d:"अहंकार", g:"el fabricador del yo",
+ e:"aham «yo» + kāra (√kṛ): «el hacedor del ‘yo’», la función de apropiación (abhimāna).",
+ x:"El ego empírico que dice «mío»: contracción psicológica del ahaṃ absoluto. De él derivan, según la línea sāṃkhya, los indriyas y tanmātras.",
+ s:"Tantrasāra cap. 7; Sāṃkhyakārikā 24."},
+ {id:"manas", t:"16 · manas", d:"मनस्", g:"mente coordinadora",
+ e:"√man «pensar» + -as: «lo pensante». Cognado del latín mens.",
+ x:"Sintetiza los datos sensoriales en percepciones (saṃkalpa); a la vez sentido interno y undécimo indriya.",
+ s:"Tantrāloka 9."}
+]},
+{id:"jnanendriyas", t:"5 jñānendriyas — facultades de conocer", d:"ज्ञानेन्द्रिय", g:"oír, tocar, ver, gustar, oler", col:"--c-mente",
+e:"jñāna (√jñā) + indriya «facultad», literalmente «lo perteneciente a Indra»: poder, potencia sensorial.",
+x:"Tattvas 17–21. No son los órganos físicos sino las capacidades: el ojo de carne es pṛthivī; el poder de ver es cākṣuṣa-indriya.",
+s:"Tantrāloka 9.",
+c:[
+ {id:"srotra", t:"17 · śrotra", d:"श्रोत्र", g:"audición", e:"√śru «oír» + -tra instrumental: «instrumento de oír».", x:"Capta śabda; correlativo al espacio (ākāśa).", s:"Tantrāloka 9."},
+ {id:"tvac", t:"18 · tvak", d:"त्वच्", g:"tacto", e:"tvac «piel» (¿cf. √tvac «cubrir»?): la facultad táctil nombrada por su asiento.", x:"Capta sparśa; correlativa al aire (vāyu).", s:"Tantrāloka 9."},
+ {id:"caksus", t:"19 · cakṣus", d:"चक्षुस्", g:"visión", e:"√cakṣ «mirar, contemplar» (intensivo antiguo de √kāś «brillar») + -us.", x:"Capta rūpa; correlativa al fuego (tejas).", s:"Tantrāloka 9."},
+ {id:"rasana", t:"20 · rasanā", d:"रसना", g:"gusto", e:"√ras «saborear» + -anā: «la saboreadora», la lengua como facultad.", x:"Capta rasa; correlativa al agua (āp).", s:"Tantrāloka 9."},
+ {id:"ghrana", t:"21 · ghrāṇa", d:"घ्राण", g:"olfato", e:"√ghrā «oler» + -ana: «el oledor».", x:"Capta gandha; correlativo a la tierra (pṛthivī).", s:"Tantrāloka 9."}
+]},
+{id:"karmendriyas", t:"5 karmendriyas — facultades de acción", d:"कर्मेन्द्रिय", g:"hablar, asir, andar, excretar, engendrar", col:"--c-mente",
+e:"karman «acción» (√kṛ) + indriya.",
+x:"Tattvas 22–26: los cinco modos básicos de actuar del sujeto encarnado.",
+s:"Tantrāloka 9.",
+c:[
+ {id:"vac-organ", t:"22 · vāc", d:"वाच्", g:"habla", e:"√vac «decir, hablar»: la palabra como facultad. Cognado del latín vox.", x:"La expresión; su plano cósmico pleno se despliega en los cuatro niveles de vāc (ver rama propia).", s:"Tantrāloka 9."},
+ {id:"pani", t:"23 · pāṇi", d:"पाणि", g:"prensión (mano)", e:"pāṇi «mano»; derivación discutida (cf. √paṇ «negociar, apostar»).", x:"El asir y manipular.", s:"Tantrāloka 9."},
+ {id:"pada-organ", t:"24 · pāda", d:"पाद", g:"locomoción (pie)", e:"√pad «ir, pisar»: «pie». Cognado del latín pes, pedis.", x:"El desplazarse.", s:"Tantrāloka 9."},
+ {id:"payu", t:"25 · pāyu", d:"पायु", g:"excreción", e:"pāyu «ano»; derivación filológica discutida.", x:"La eliminación, el soltar.", s:"Tantrāloka 9."},
+ {id:"upastha", t:"26 · upastha", d:"उपस्थ", g:"generación", e:"upa «cerca, debajo» + √sthā «estar»: «regazo», el órgano genital.", x:"La procreación y el placer; en clave tántrica, sede del ānanda corporal.", s:"Tantrāloka 9."}
+]},
+{id:"tanmatras", t:"5 tanmātras — elementos sutiles", d:"तन्मात्र", g:"sonido, contacto, forma, sabor, olor puros", col:"--c-materia",
+e:"tat «eso» + mātrā «medida» (√mā): «solo-eso», el elemento en estado puro, sin mezcla.",
+x:"Tattvas 27–31: los objetos sensibles genéricos, previos a los elementos densos. El sonido «en sí» antes de todo sonido concreto.",
+s:"Tantrāloka 9.",
+c:[
+ {id:"sabda", t:"27 · śabda", d:"शब्द", g:"sonido puro", e:"Derivación filológica incierta (los gramáticos lo asocian a √śabd, denominativo). No confundir con vāc ni con nāda.", x:"Germen de ākāśa.", s:"Tantrāloka 9."},
+ {id:"sparsa", t:"28 · sparśa", d:"स्पर्श", g:"contacto puro", e:"√spṛś «tocar» + -a.", x:"Germen de vāyu. En el śāktāṇḍa subsiste un «tacto sutil» (Tantrasāra cap. 7): por eso los aṇḍas llegan solo hasta śakti.", s:"Tantrasāra cap. 7."},
+ {id:"rupa", t:"29 · rūpa", d:"रूप", g:"forma-color pura", e:"rūpa «forma, apariencia»; derivación discutida (¿cf. védico varpas «figura»?).", x:"Germen de tejas.", s:"Tantrāloka 9."},
+ {id:"rasa-tanmatra", t:"30 · rasa", d:"रस", g:"sabor puro", e:"√ras «gustar, saborear»: «jugo, savia, esencia» — el mismo término de la estética del rasa.", x:"Germen de āp.", s:"Tantrāloka 9."},
+ {id:"gandha", t:"31 · gandha", d:"गन्ध", g:"olor puro", e:"gandha «olor»; derivación filológica incierta.", x:"Germen de pṛthivī.", s:"Tantrāloka 9."}
+]},
+{id:"mahabhutas", t:"5 mahābhūtas — elementos densos", d:"महाभूत", g:"espacio, aire, fuego, agua, tierra", col:"--c-materia",
+e:"mahā «gran» + bhūta, participio de √bhū «devenir, llegar a ser»: «lo grandemente devenido», elemento manifiesto.",
+x:"Tattvas 32–36: la materia sensible. En la lógica trika no son «cosas» sino los grados finales de solidificación de la luz.",
+s:"Tantrāloka 9.",
+c:[
+ {id:"akasa", t:"32 · ākāśa", d:"आकाश", g:"espacio, éter", e:"ā- + √kāś «brillar, aparecer»: «lo abierto-luminoso donde todo aparece». La misma raíz de prakāśa.", x:"Portador de śabda; su cualidad es dar lugar (avakāśa).", s:"Tantrāloka 9."},
+ {id:"vayu", t:"33 · vāyu", d:"वायु", g:"aire, viento", e:"√vā «soplar» + -yu: «el que sopla». Cognado del latín ventus.", x:"Portador de sparśa; en el microcosmos, el prāṇa.", s:"Tantrāloka 9."},
+ {id:"tejas", t:"34 · tejas / agni", d:"तेजस्", g:"fuego, ardor", e:"√tij «ser agudo, afilar» + -as: «filo, brillo ardiente». agni, el fuego védico, cognado del latín ignis.", x:"Portador de rūpa: lo que hace visible. En la base de la manifestación arde kālāgni, «el fuego del tiempo», primera bhuvana desde abajo.", s:"Tantrasāra cap. 7."},
+ {id:"ap", t:"35 · āp / jala", d:"आप्", g:"agua", e:"āp-, término védico heredado (cf. PIE *h₂ep- «agua»); jala, sinónimo clásico.", x:"Portadora de rasa; cohesión y fluidez. En āp se asienta la kalā pratiṣṭhā.", s:"Tantrasāra cap. 7."},
+ {id:"prthivi", t:"36 · pṛthivī", d:"पृथिवी", g:"tierra: la manifestación plena",
+ e:"Femenino de pṛthu «ancho, extendido» (√prath «extenderse»): «la vasta». Epíteto védico de la tierra como diosa.",
+ x:"El tattva final: máxima solidez (dhāraṇa, «sostener»), donde la conciencia se ha vuelto plenamente «otra» para sí. Constituye ella sola el pārthivāṇḍa o «esfera de Brahmā», con sus 16 bhuvanas de kālāgni a Vīrabhadra — y aun así, dice la Pratyabhijñā, sigue siendo conciencia: nada cae fuera de la luz.",
+ s:"Tantrasāra cap. 7."}
+]}
+]},
+{id:"sadadhvan", t:"Ṣaḍadhvan — las seis vías", d:"षडध्वन्", g:"el cosmos como seis recorridos paralelos", col:"--c-adhvan",
+e:"ṣaṣ «seis» + adhvan «camino, jornada, recorrido» (término védico para la marcha del sacrificio).",
+x:"El universo entero puede recorrerse por seis vías, tres del lado del significante (vācaka: fonema, mantra, palabra) y tres del lado del significado (vācya: kalā, tattva, mundo). Estructura central del ritual: la dīkṣā purifica los seis adhvans en el cuerpo del iniciado. Abhinavagupta los reparte entre la vía del tiempo (kālādhvan, la tríada fónica, asentada en el prāṇa) y la vía del espacio (deśādhvan, la tríada objetiva).",
+s:"Tantrāloka 6–11; Tantrasāra caps. 6–7; Padoux, Vāc cap. 6.",
+c:[
+{id:"vacaka", t:"vācaka — el lado del significante", d:"वाचक", g:"kālādhvan: la vía del tiempo", col:"--c-adhvan",
+e:"√vac «decir» + -aka agente: «lo que dice, lo denotante». kāla «tiempo» + adhvan: la tríada fónica se despliega en secuencia, por eso pertenece al tiempo y reposa en el prāṇa.",
+x:"El polo sonoro-consciente del cosmos: la energía (śakti) como palabra. De lo más sutil a lo más articulado: varṇa → mantra → pada.",
+s:"Tantrāloka 6; Tantrasāra cap. 6.",
+c:[
+ {id:"varna", t:"varṇa", d:"वर्ण", g:"fonema — 50 sonidos-germen",
+ e:"√vṛ «cubrir; escoger» + -ṇa: «color, cualidad; sonido del alfabeto». El fonema «colorea» la conciencia.",
+ x:"El nivel fónico más sutil: los ca. 50 fonemas de la mātṛkā («madrecita», la matriz alfabética) de a a kṣa, cada uno una fase de la emanación. Corresponde en lo objetivo a las kalās. Su despliegue completo es la parāmarśa de los fonemas en Tantrāloka 3.",
+ s:"Tantrāloka 3 y 6; Padoux, Vāc."},
+ {id:"mantra", t:"mantra", d:"मन्त्र", g:"fórmula de conciencia",
+ e:"√man «pensar» + -tra instrumental: «instrumento de pensamiento». Nirukta tántrico: mananāt trāṇāt, «porque salva (trā) mediante la reflexión (man)».",
+ x:"Condensaciones operativas del sonido: los mantras no «significan», actúan; son la deidad en forma fónica. Corresponden en lo objetivo a los tattvas. En la escala de sujetos, «mantra» nombra además a los pramātṛs de sadvidyā.",
+ s:"Tantrāloka 6; Kṣemarāja, Śivasūtravimarśinī 2.1."},
+ {id:"pada", t:"pada", d:"पद", g:"palabra, sintagma",
+ e:"√pad «ir, pisar» + -a: «paso, pie; palabra» — la unidad con que el habla «camina».",
+ x:"El nivel fónico más denso: palabras y frases articuladas (81 padas en el cómputo del Tantrāloka). Corresponde en lo objetivo a las bhuvanas.",
+ s:"Tantrāloka 6 y 11."}
+]},
+{id:"vacya", t:"vācya — el lado del significado", d:"वाच्य", g:"deśādhvan: la vía del espacio", col:"--c-adhvan",
+e:"√vac + -ya gerundivo: «lo por-decir, lo denotado». deśa «lugar» (√diś «señalar, indicar») + adhvan.",
+x:"El polo objetivo del cosmos: lo denotado por la palabra, desplegado como extensión. De lo más sutil a lo más denso: kalā → tattva → bhuvana. El Tantrasāra abre esta vía afirmando que entera «reposa en la conciencia».",
+s:"Tantrasāra cap. 7; Tantrāloka 8.",
+c:[
+ {id:"kala-division", t:"kalā", d:"कला", g:"las 5 grandes divisiones (ver rama propia)",
+ e:"√kal «fragmentar, contar»: «porción». Tercer homónimo del sistema: kalā-kañcuka (tattva 7), kalā fonemática, y esta kalā cósmica.",
+ x:"Las cinco franjas que agrupan los 36 tattvas: nivṛtti, pratiṣṭhā, vidyā, śāntā, śāntātītā. Ver la rama «Las cinco kalās».",
+ s:"Tantrasāra cap. 7."},
+ {id:"tattva-adhvan", t:"tattva", d:"तत्त्व", g:"los 36 principios (ver rama propia)",
+ e:"tat «eso» + -tva: «eseidad».",
+ x:"El adhvan intermedio del lado objetivo. Ver la rama «Los 36 tattvas».",
+ s:"Tantrāloka 9–10."},
+ {id:"bhuvana", t:"bhuvana", d:"भुवन", g:"los 118 mundos",
+ e:"√bhū «ser, devenir» + -ana: «lugar de existencia, mundo».",
+ x:"Los mundos concretos con sus regentes (los «señores de mundo»): 118 en el cómputo del Tantrāloka 8 siguiendo al Mālinīvijayottara (otras escuelas cuentan 224). Repartidos: 16 en nivṛtti, 56 en pratiṣṭhā, 28 en vidyā, 18 en śāntā, 0 en śāntātītā. Desde kālāgni («fuego del tiempo») en el fondo de la tierra hasta los mundos de los vidyeśvaras. Existen, dice el Tantrasāra, para que cada tipo de alma reciba el cuerpo apto para su experiencia.",
+ s:"Tantrāloka 8; Tantrasāra cap. 7 (nn. 104–118)."}
+]}
+]},
+{id:"andas", t:"Los cuatro aṇḍas", d:"अण्ड", g:"las esferas-envoltura del cosmos", col:"--c-anda",
+e:"aṇḍa «huevo» (derivación filológica discutida; cf. el brahmāṇḍa «huevo de Brahmā» de los purāṇas). El Tantrasāra los glosa como āvaraṇa, «cubierta, muralla» que separa una esfera de otra.",
+x:"Cuatro cáscaras concéntricas, cada una «masa de sustancia caída del estado de energía»: la tierra dentro de prakṛti, esta dentro de māyā, esta dentro de śakti. El śiva-tattva queda fuera de todo huevo: la luz no está contenida en nada. La existencia de resistencia táctil sutil hasta el confín de śakti justifica, según Abhinavagupta, que las esferas lleguen solo hasta allí.",
+s:"Tantrasāra cap. 7 (nn. 104, 167–168); Mālinīvijayottara 2; Tantrāloka 8.",
+c:[
+ {id:"parthiva", t:"pārthivāṇḍa", d:"पार्थिवाण्ड", g:"esfera de la tierra (tattva 36)",
+ e:"pārthiva, derivado vṛddhi de pṛthivī: «terrestre».",
+ x:"Solo el tattva tierra: la «esfera de Brahmā» (brahmāṇḍa), de kālāgni a Vīrabhadra, con sus 16 bhuvanas. Nuestro mundo entero, con sus cielos e infiernos, cabe en la más pequeña de las cáscaras.",
+ s:"Tantrasāra cap. 7."},
+ {id:"prakrta", t:"prākṛtāṇḍa", d:"प्राकृताण्ड", g:"esfera de la naturaleza (tattvas 13–35)",
+ e:"prākṛta, derivado vṛddhi de prakṛti: «natural, hecho de prakṛti».",
+ x:"De āp (agua) hasta prakṛti: toda la materia sutil y densa salvo la tierra, más el aparato psicosensorial.",
+ s:"Tantrasāra cap. 7."},
+ {id:"mayiya-anda", t:"māyīyāṇḍa", d:"मायीयाण्ड", g:"esfera de māyā (tattvas 6–12)",
+ e:"māyīya, adjetivo de māyā: «hecho de māyā».",
+ x:"De puruṣa hasta māyā: los sujetos limitados y sus corazas. La cáscara de la diferenciación.",
+ s:"Tantrasāra cap. 7."},
+ {id:"sakta-anda", t:"śāktāṇḍa", d:"शाक्ताण्ड", g:"esfera de la energía (tattvas 2–5)",
+ e:"śākta, derivado vṛddhi de śakti: «hecho de energía».",
+ x:"De sadvidyā hasta el confín de śakti (el Tantrasāra la extiende hasta sadāśiva): el universo puro como envoltura máxima. Más allá no hay cáscara: solo Śiva incontenible.",
+ s:"Tantrasāra cap. 7 (n. 104)."}
+]},
+{id:"kalas", t:"Las cinco kalās", d:"कला", g:"las franjas del cosmos y sus 118 mundos", col:"--c-kala",
+e:"√kal «fragmentar, contar» + -ā: «porción, fase» (como las kalās de la luna). Homónimo del kañcuka kalā (tattva 7): aquí es la división mayor del adhvan objetivo.",
+x:"Cinco franjas que agrupan tattvas y reparten las 118 bhuvanas. Son el primer adhvan del lado vācya y la base del cuerpo ritual: en la dīkṣā el maestro purifica las cinco kalās en el cuerpo del discípulo (correspondencias: pies→nivṛtti, ombligo→pratiṣṭhā, garganta→vidyā, frente→śāntā, coronilla→śāntātītā).",
+s:"Tantrasāra cap. 7 (n. 114); Tantrāloka 8.",
+c:[
+ {id:"nivrtti", t:"nivṛttikalā", d:"निवृत्ति", g:"«cesación» — pṛthivī · 16 bhuvanas",
+ e:"ni- + √vṛt «girar, volver» + -ti: «retorno, cesación» — donde la emanación cesa de descender y comienza el retorno.",
+ x:"Abarca solo el tattva tierra. Sus 16 mundos van de kālāgni a Vīrabhadra.",
+ s:"Tantrasāra cap. 7."},
+ {id:"pratistha", t:"pratiṣṭhākalā", d:"प्रतिष्ठा", g:"«fundamento» — āp a prakṛti · 56 bhuvanas",
+ e:"prati- «sobre» + √sthā «estar» + -ā: «base firme, establecimiento».",
+ x:"De agua a prakṛti (tattvas 13–35): donde todo lo manifiesto «se asienta». Incluye los siete grupos de ocho señores (aṣṭakas: de lakulīśa a los yogāṣṭaka).",
+ s:"Tantrasāra cap. 7 (nn. 109, 114)."},
+ {id:"vidya-kala", t:"vidyākalā", d:"विद्या", g:"«conocimiento» — puruṣa a māyā · 28 bhuvanas",
+ e:"√vid + -yā.",
+ x:"De puruṣa a māyā (tattvas 6–12): la franja de los sujetos limitados; incluye los once rudras (Vāma, Bhīma, Ugra…).",
+ s:"Tantrasāra cap. 7 (nn. 110–112)."},
+ {id:"santa", t:"śāntākalā", d:"शान्ता", g:"«apaciguada» — sadvidyā a śakti · 18 bhuvanas",
+ e:"śāntā, participio femenino de √śam «apaciguarse, aquietarse»: «la serena».",
+ x:"El universo puro (tattvas 2–5): la diferencia aquietada en la unidad. Incluye los cinco mundos de sadvidyā y los ocho de los vidyeśvaras.",
+ s:"Tantrasāra cap. 7 (nn. 113–114)."},
+ {id:"santatita", t:"śāntātītākalā", d:"शान्तातीता", g:"«más allá de la apaciguada» — śiva · 0 bhuvanas",
+ e:"śāntā + atītā «ida más allá» (ati «más allá» + itā, participio de √i «ir»).",
+ x:"Corresponde al śiva-tattva y no contiene mundo alguno: «concebida solo para la enseñanza, la meditación y el culto» (Tantrasāra). Lo supremo es además kalātīta, más allá de toda kalā: aquí el mapa señala su propio límite.",
+ s:"Tantrasāra cap. 7 (nn. 169–170)."}
+]},
+{id:"malas", t:"Los tres malas", d:"मल", g:"las impurezas que atan al sujeto", col:"--c-mala",
+e:"mala «mancha, suciedad, impureza» (cf. √mal/√mlai «marchitar, ensuciar»).",
+x:"No son sustancias (contra el Siddhānta dualista, donde el mala es una sustancia real que solo el ritual remueve): para el Trika son modos de ignorancia, contracciones de la libertad — por eso el conocimiento puede disolverlos. Debate doctrinal clave entre las dos vertientes del śivaísmo.",
+s:"Tantrāloka 9; Kṣemarāja, Pratyabhijñāhṛdaya 9; Sanderson sobre el debate Siddhānta/Trika.",
+c:[
+ {id:"anavamala", t:"āṇavamala", d:"आणवमल", g:"impureza de finitud",
+ e:"āṇava, derivado vṛddhi de aṇu «átomo»: «propio de la mónada».",
+ x:"La contracción raíz: creerse incompleto (apūrṇaṃmanyatā). La plenitud que se experimenta como carencia. De ella derivan las otras dos.",
+ s:"Tantrāloka 9; PH 9."},
+ {id:"mayiyamala", t:"māyīyamala", d:"मायीयमल", g:"impureza de diferencia",
+ e:"māyīya, adjetivo de māyā.",
+ x:"Percibir lo conocido como radicalmente otro (bhinnavedyaprathā): el mundo como ajeno.",
+ s:"Tantrāloka 9."},
+ {id:"karmamala", t:"kārmamala", d:"कार्ममल", g:"impureza de acción",
+ e:"kārma, derivado vṛddhi de karman «acción» (√kṛ).",
+ x:"Los residuos de la acción hecha en estado de carencia (vāsanās, saṃskāras), que impulsan la trasmigración.",
+ s:"Tantrāloka 9."}
+]},
+{id:"pramatrs", t:"Los siete pramātṛs", d:"प्रमातृ", g:"la escala de los sujetos conocedores", col:"--c-pramatr",
+e:"pra- + √mā «medir» + -tṛ agente: «el que mide (el conocimiento)», el sujeto cognoscente. Del vocabulario epistemológico (pramāṇa, prameya).",
+x:"La cosmología trika no es solo un mapa de objetos sino de sujetos: cada franja de tattvas tiene su tipo de conocedor, del alma ordinaria a Śiva. La liberación es ascender esta escala reconociéndose en el extremo.",
+s:"Tantrāloka 10; ĪPK 3.2; Tantrasāra cap. 8.",
+c:[
+ {id:"sakala", t:"sakala", d:"सकल", g:"el sujeto ordinario, con todas las envolturas",
+ e:"sa- «con» + kalā: «provisto de kalā» (y de todos los kañcukas).",
+ x:"De kalā a pṛthivī: dioses, humanos, animales… todo ser con cuerpo y karma.",
+ s:"Tantrāloka 10."},
+ {id:"pralayakala", t:"pralayākala", d:"प्रलयाकल", g:"el disuelto sin kalā",
+ e:"pralaya «disolución» (pra + √lī «disolverse») + a-kala «sin kalā».",
+ x:"Sujeto en estado de reabsorción cósmica o sueño profundo: sin cuerpo ni mundo, pero con el germen del karma intacto. Vacuidad inconsciente.",
+ s:"Tantrāloka 10."},
+ {id:"vijnanakala", t:"vijñānākala", d:"विज्ञानाकल", g:"el despierto sin agencia",
+ e:"vijñāna «conocimiento discriminativo» (vi + √jñā) + a-kala.",
+ x:"Entre māyā y sadvidyā: ve la unidad pero carece de poder de acción; conocimiento sin kriyā. Estación de los yoguis detenidos a mitad de camino.",
+ s:"Tantrāloka 10."},
+ {id:"mantra-pramatr", t:"mantra", d:"मन्त्र", g:"el conocedor de sadvidyā",
+ e:"Ver mantra en el ṣaḍadhvan; aquí como clase de sujeto.",
+ x:"Sujetos del conocimiento puro: perciben «yo y esto» en equilibrio. Setenta millones según la tradición.",
+ s:"Tantrāloka 10."},
+ {id:"mantresvara", t:"mantreśvara", d:"मन्त्रेश्वर", g:"señor de mantras — īśvara-tattva",
+ e:"mantra + īśvara «señor».",
+ x:"Sujetos del nivel īśvara: el universo nítido como propio cuerpo.",
+ s:"Tantrāloka 10."},
+ {id:"mantramahesvara", t:"mantramaheśvara", d:"मन्त्रमहेश्वर", g:"gran señor de mantras — sadāśiva-tattva",
+ e:"mantra + mahā «gran» + īśvara.",
+ x:"Sujetos del nivel sadāśiva: el «esto» apenas insinuado dentro del Yo.",
+ s:"Tantrāloka 10."},
+ {id:"siva-pramatr", t:"śiva (pramātṛ)", d:"शिव", g:"el único conocedor pleno",
+ e:"Ver śiva.",
+ x:"El sujeto absoluto: en rigor, el único que conoce en todos los demás. «Todos los pramātṛs son Śiva contraído» — tesis central de la Pratyabhijñā.",
+ s:"ĪPK; Tantrāloka 10."}
+]},
+{id:"vac", t:"Los cuatro niveles de vāc", d:"वाच्", g:"la Palabra de lo absoluto al habla", col:"--c-vac",
+e:"vāc «palabra, voz» (√vac «decir»; cognado del latín vox). Esquema de tres niveles en Bhartṛhari; el Trika (desde Somānanda) añade y coloca en la cima la parā.",
+x:"La emanación entera puede leerse como descenso de la Palabra: de la conciencia-palabra absoluta al habla articulada. Eje del análisis de Abhinavagupta en el PTV y del estudio clásico de Padoux (Vāc). Somānanda, en el Śivadṛṣṭi, polemiza con los gramáticos precisamente por el estatuto de paśyantī.",
+s:"PTV; Śivadṛṣṭi 2; Padoux, Vāc.",
+c:[
+ {id:"para", t:"parā", d:"परा", g:"la Palabra suprema",
+ e:"Femenino de para «supremo» (cf. √pṛ «cruzar»): «la Suprema». También nombre de la diosa central del Trika (Parā, entre Parāparā y Aparā).",
+ x:"Palabra idéntica a la conciencia: vimarśa mismo. No «habla de» nada: es la realidad autodiciéndose. En el panteón trika, la diosa Parā encarna este nivel.",
+ s:"PTV; Padoux, Vāc cap. 4."},
+ {id:"pasyanti", t:"paśyantī", d:"पश्यन्ती", g:"la Visionaria",
+ e:"Participio presente femenino de √paś «ver»: «la que ve».",
+ x:"La palabra como visión unitaria: el sentido entero presente de un golpe, sin secuencia aún. Para Bhartṛhari era lo supremo; el Trika la subordina a parā.",
+ s:"Śivadṛṣṭi 2; Padoux, Vāc."},
+ {id:"madhyama", t:"madhyamā", d:"मध्यमा", g:"la Intermedia",
+ e:"Femenino de madhyama «medio, central» (madhya «medio», cognado del latín medius).",
+ x:"El pensamiento interior: significante y significado ya distintos, pero solo mentalmente. El discurso silencioso del manas.",
+ s:"Padoux, Vāc."},
+ {id:"vaikhari", t:"vaikharī", d:"वैखरी", g:"la Corporal, el habla articulada",
+ e:"Derivación discutida: tradicionalmente de vikhara (¿vi + khara «sólido, áspero»?), «la desplegada en lo sólido», o asociada al cuerpo (deha) por los comentaristas.",
+ x:"La palabra sonora, articulada por los órganos: el punto donde la Palabra se hace pṛthivī. El extremo denso del mismo continuo cuya cima es parā.",
+ s:"Padoux, Vāc."}
+]}
+]};
+
+/* ---------- utilidades ---------- */
+const norm = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const fmtE = s => (s||"").replace(/√([a-zA-ZāīūṛṝḹḷṅñṭḍṇśṣḥṃĀĪŪṚŚṢ]+)/g,"<span class='root'>√$1</span>");
+
+const byId = {};
+(function index(n, parent, accent){
+  n._parent = parent;
+  n._accent = n.col || accent || "--c-marco";
+  byId[n.id] = n;
+  (n.c||[]).forEach(k=>index(k,n,n._accent));
+})(DATA,null,null);
+
+/* ---------- árbol ---------- */
+const treeEl = document.getElementById("tree");
+function buildTree(node, lvl){
+  const li = document.createElement("li");
+  li.className = "node"; li.dataset.id = node.id;
+  const row = document.createElement("div"); row.className = "row";
+  const tog = document.createElement("span");
+  tog.className = "tog" + ((node.c&&node.c.length)?"":" leaf");
+  tog.textContent = "▸";
+  const pill = document.createElement("span");
+  pill.className = "pill lvl"+Math.min(lvl,2);
+  pill.style.setProperty("--accent", "var("+node._accent+")");
+  const t = document.createElement("span"); t.className="t"; t.textContent = node.t;
+  pill.appendChild(t);
+  if(node.g && lvl>0){
+    const g = document.createElement("span"); g.className="g"; g.textContent = node.g;
+    pill.appendChild(g);
+  }
+  row.appendChild(tog); row.appendChild(pill); li.appendChild(row);
+  let ul = null;
+  if(node.c && node.c.length){
+    ul = document.createElement("ul"); ul.className = "branch";
+    node.c.forEach(k=>ul.appendChild(buildTree(k,lvl+1)));
+    li.appendChild(ul);
+    const open = lvl < 1;
+    ul.style.display = open ? "" : "none";
+    tog.textContent = open ? "▾" : "▸";
+    tog.addEventListener("click", ()=>{
+      const vis = ul.style.display !== "none";
+      ul.style.display = vis ? "none" : "";
+      tog.textContent = vis ? "▸" : "▾";
+    });
+  }
+  pill.addEventListener("click", ()=>{ select(node.id); if(ul && ul.style.display==="none"){ ul.style.display=""; tog.textContent="▾"; } });
+  return li;
+}
+const rootUl = document.createElement("ul"); rootUl.className="branch";
+rootUl.appendChild(buildTree(DATA,0));
+treeEl.appendChild(rootUl);
+
+/* ---------- panel de detalle ---------- */
+const detail = document.getElementById("detail");
+function crumb(n){
+  const parts = []; let p = n._parent;
+  while(p){ parts.unshift(p.t); p = p._parent; }
+  return parts.join(" › ");
+}
+function select(id){
+  const n = byId[id]; if(!n) return;
+  document.querySelectorAll(".pill.sel").forEach(e=>e.classList.remove("sel"));
+  const li = treeEl.querySelector("li[data-id='"+id+"']");
+  if(li){ li.querySelector(".pill").classList.add("sel");
+    li.scrollIntoView({block:"nearest",behavior:"smooth"}); }
+  detail.style.setProperty("--accent","var("+n._accent+")");
+  let h = "";
+  const c = crumb(n);
+  if(c) h += "<div class='crumb'>"+c+"</div>";
+  h += "<h2>"+n.t+"</h2>";
+  if(n.d) h += "<div class='dev'>"+n.d+"</div>";
+  if(n.g) h += "<div class='gloss'>"+n.g+"</div>";
+  if(n.e) h += "<div class='block'><h3>Etimología</h3><div class='etim'>"+fmtE(n.e)+"</div></div>";
+  if(n.x) h += "<div class='block'><h3>En la cosmología</h3><p>"+n.x+"</p></div>";
+  if(n.c && n.c.length){
+    h += "<div class='block'><h3>Contiene</h3><div class='kids'>" +
+      n.c.map(k=>"<a data-goto='"+k.id+"'>"+k.t+"</a>").join("") + "</div></div>";
+  }
+  if(n.s) h += "<div class='src'>Fuente: "+n.s+"</div>";
+  detail.innerHTML = h;
+  detail.scrollTop = 0;
+  detail.querySelectorAll("[data-goto]").forEach(a=>
+    a.addEventListener("click",()=>{ openTo(a.dataset.goto); select(a.dataset.goto); }));
+}
+function openTo(id){
+  let n = byId[id];
+  while(n && n._parent){
+    const li = treeEl.querySelector("li[data-id='"+n._parent.id+"']");
+    if(li){ const ul = li.querySelector(":scope > ul");
+      if(ul){ ul.style.display=""; li.querySelector(".tog").textContent="▾"; } }
+    n = n._parent;
+  }
+}
+
+/* ---------- expandir / colapsar ---------- */
+function setAll(open){
+  treeEl.querySelectorAll("li.node").forEach(li=>{
+    const ul = li.querySelector(":scope > ul"); if(!ul) return;
+    const isRoot = li.dataset.id === DATA.id;
+    ul.style.display = (open||isRoot) ? "" : "none";
+    li.querySelector(".tog").textContent = (open||isRoot) ? "▾" : "▸";
+  });
+}
+document.getElementById("exp").addEventListener("click",()=>setAll(true));
+document.getElementById("col").addEventListener("click",()=>setAll(false));
+
+/* ---------- búsqueda ---------- */
+const q = document.getElementById("q");
+function matches(n, query){
+  return norm(n.t).includes(query) || norm(n.g).includes(query) || norm(n.d).includes(query);
+}
+function anyDesc(n, query){
+  if(matches(n,query)) return true;
+  return (n.c||[]).some(k=>anyDesc(k,query));
+}
+q.addEventListener("input",()=>{
+  const query = norm(q.value.trim());
+  if(!query){
+    treeEl.querySelectorAll("li.hidden").forEach(li=>li.classList.remove("hidden"));
+    setAll(false); return;
+  }
+  treeEl.querySelectorAll("li.node").forEach(li=>{
+    const n = byId[li.dataset.id];
+    const keep = anyDesc(n,query);
+    li.classList.toggle("hidden", !keep);
+    const ul = li.querySelector(":scope > ul");
+    if(ul && keep){ ul.style.display=""; const tg=li.querySelector(".tog"); if(!tg.classList.contains("leaf")) tg.textContent="▾"; }
+  });
+});
+
+/* ---------- inicio ---------- */
+select(DATA.id);
+</script>
+</body>
+</html>
